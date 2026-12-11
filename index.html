@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f5f4ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="一鍋三饗表單" />
+  <title>一鍋三饗 旗艦店｜各項表單</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239a3412'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='32'%3E%E8%A1%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-muted: #faf9f5;
+      --border: #e5e2d8;
+      --border-strong: #d4cfc2;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --brand: #9a3412;
+      --brand-hover: #7c2d12;
+      --accent-rose: #be123c;
+      --accent-rose-soft: #ffe4e6;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #e6f5f3;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fef3c7;
+      --accent-indigo: #4338ca;
+      --accent-indigo-soft: #e0e7ff;
+      --accent-green: #15803d;
+      --accent-green-soft: #dcfce7;
+      --accent-slate: #334155;
+      --accent-slate-soft: #f1f5f9;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(154, 52, 18, 0.24);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #9ca3af;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-dot.online { background: #16a34a; }
+    .sync-dot.syncing { background: #f59e0b; animation: pulse 1s infinite; }
+    .sync-dot.error { background: #dc2626; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: var(--danger-soft);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .btn-unlocked {
+      background: var(--accent-green-soft);
+      border-color: #bbf7d0;
+      color: var(--accent-green);
+    }
+
+    .btn-unlocked:hover {
+      background: #bbf7d0;
+      border-color: #86efac;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+    }
+
+    .hero-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .date-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #16a34a;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(154, 52, 18, 0.08);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: #e5e7eb;
+      color: #4b5563;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .chip-count {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 2px 14px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .sync-refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sync-refresh-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--text);
+    }
+
+    /* Cards Grid */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .form-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--accent-rose));
+      opacity: 0.92;
+    }
+
+    .form-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .form-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pdf-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--card-accent-soft, var(--accent-rose-soft));
+      color: var(--card-accent, var(--accent-rose));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      gap: 1px;
+    }
+
+    .form-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-accent {
+      background: var(--card-accent-soft, var(--accent-rose-soft));
+      color: var(--card-accent, var(--accent-rose));
+      border-color: transparent;
+    }
+
+    .form-body {
+      flex: 1;
+    }
+
+    .form-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-desc {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .form-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #9ca3af;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #f0ede4;
+    }
+
+    .form-preview-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: var(--card-accent, var(--accent-rose));
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .form-preview-btn:hover {
+      filter: brightness(0.92);
+    }
+
+    .form-preview-btn:active {
+      transform: scale(0.98);
+    }
+
+    .form-secondary-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Add-Form Placeholder Card */
+    .add-card {
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .add-card:hover {
+      background: var(--surface);
+      border-color: var(--brand);
+      color: var(--text);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .add-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+    }
+
+    .add-card strong {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .add-card span {
+      font-size: 12.5px;
+      max-width: 240px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin: 8px 0 18px;
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 22px 24px;
+      animation: modalIn 0.18s ease;
+    }
+
+    .modal-sm {
+      max-width: 380px;
+    }
+
+    .modal-preview {
+      max-width: 980px;
+      width: 96vw;
+      height: 88vh;
+      max-height: 88vh;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .preview-frame-wrap {
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #e5e7eb;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Mode Switch Tabs inside Modal */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      height: 36px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface-muted);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--brand);
+      background: #fff7ed;
+    }
+
+    .dropzone.has-file {
+      border-color: var(--accent-green);
+      background: #f0fdf4;
+    }
+
+    .dropzone strong {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .dropzone span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface-muted);
+      transition: all 0.15s ease;
+    }
+
+    .input:focus, .textarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(154, 52, 18, 0.08);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .swatch-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch.selected {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px #fff inset;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-footer-right {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .passcode-input {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      padding: 12px 16px;
+    }
+
+    .form-error {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    .info-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .info-box a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .sync-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.28s ease;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 16px 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 16px; }
+      .brand h1 { font-size: 16px; }
+      .container { padding: 16px 16px 36px; }
+      .hero { padding: 18px 16px; }
+      .hero-title { font-size: 18px; }
+      .search-box { max-width: none; }
+      .forms-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .modal-preview { width: 100vw; height: 94vh; max-height: 94vh; border-radius: 14px; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">表</div>
+        <div>
+          <h1>一鍋三饗 旗艦店｜各項表單</h1>
+          <div class="brand-sub">
+            <span id="syncDot" class="sync-dot"></span>
+            <span id="syncStatusText">載入中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="btn" href="https://junjwj.github.io/yiguosanxiang-tools/" title="返回餐廳小工具首頁">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          小工具總覽
+        </a>
+        <button class="btn btn-unlocked" id="lockAdminBtn" type="button" style="display: none;" title="點擊立即重新上鎖">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          管理已解鎖・上鎖
+        </button>
+        <button class="btn" id="openCloudSettingsTopBtn" type="button" style="display: none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          雲端設定
+        </button>
+        <button class="btn btn-primary" id="openAddModalBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          新增 PDF 表單
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="PDF 表單總覽與搜尋">
+      <div class="hero-top">
+        <div>
+          <h2 class="hero-title">
+            門市各項表單下載與預覽
+            <span class="pdf-pill">PDF</span>
+          </h2>
+          <p class="hero-desc">集中收錄門市常用 PDF 表單，可直接線上預覽、列印或下載，雲端更新即時同步至所有裝置。</p>
+        </div>
+        <div class="date-pill" id="todayDatePill">
+          <span class="date-dot" aria-hidden="true"></span>
+          <span id="todayDateText">載入中...</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜尋表單名稱、分類或說明..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="清除搜尋">&times;</button>
+        </div>
+
+        <div class="filter-chips" id="filterChips" role="tablist" aria-label="表單分類"></div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <span class="section-title" id="resultSummary">全部表單</span>
+      <button type="button" class="sync-refresh-btn" id="manualRefreshBtn" title="立即從雲端試算表同步最新表單">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        重新同步
+      </button>
+    </div>
+
+    <section class="forms-grid" id="formsGrid" aria-label="PDF 表單清單"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>一鍋三饗 旗艦店｜各項表單（PDF 中心）</span>
+      <div class="footer-actions">
+        <button type="button" class="footer-link-btn" id="openCloudSettingsBtn">雲端試算表與資料夾設定</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 新增 / 編輯 PDF 表單 Modal -->
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="formModalTitle">新增 PDF 表單</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeFormModalBtn" aria-label="關閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mode-tabs" id="sourceModeTabs">
+        <button type="button" class="mode-tab active" data-mode="upload">直接上傳 PDF 檔案</button>
+        <button type="button" class="mode-tab" data-mode="url">貼上 PDF / 雲端網址</button>
+      </div>
+
+      <form id="pdfForm">
+        <input type="hidden" id="formIdInput" />
+
+        <!-- 上傳 PDF 模式 -->
+        <div class="form-group" id="uploadGroup">
+          <label>選擇 PDF 檔案（自動存入門市 Google 雲端資料夾）</label>
+          <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" class="hidden" />
+          <div class="dropzone" id="pdfDropzone" tabindex="0" role="button" aria-label="選擇或拖曳 PDF 檔案">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <strong id="dropzoneTitle">點擊選擇或拖曳 PDF 檔案至此</strong>
+            <span id="dropzoneHint">支援 .pdf 格式（建議單檔 15 MB 以內）</span>
+          </div>
+          <div class="form-hint" id="uploadRequireCloudHint" style="display: none; color: var(--danger);">
+            提醒：尚未完成 Apps Script 雲端連線設定，暫時無法直接上傳檔案；請先完成雲端部署或改用「貼上網址」。
+          </div>
+        </div>
+
+        <!-- 網址模式 -->
+        <div class="form-group hidden" id="urlGroup">
+          <label for="formUrlInput">PDF 或 Google 雲端硬碟連結 *</label>
+          <input type="url" id="formUrlInput" class="input" placeholder="https://drive.google.com/file/d/.../view 或 .pdf 網址" />
+          <div class="form-hint">貼上 Google 雲端硬碟分享連結後，系統會自動產生線上預覽與一鍵下載功能。</div>
+        </div>
+
+        <div class="form-group">
+          <label for="formNameInput">表單名稱 *</label>
+          <input type="text" id="formNameInput" class="input" placeholder="例如：員工請假申請單、設備報修單" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="formCategoryInput">分類</label>
+            <input type="text" id="formCategoryInput" class="input" list="categorySuggestions" placeholder="例如：人事行政、外場營運" />
+            <datalist id="categorySuggestions">
+              <option value="人事行政"></option>
+              <option value="外場營運"></option>
+              <option value="內場廚房"></option>
+              <option value="財務請款"></option>
+              <option value="安全衛生"></option>
+              <option value="常用表單"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="formTagInput">標籤（選填）</label>
+            <input type="text" id="formTagInput" class="input" placeholder="例如：A4列印、常用、必填" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formDescInput">簡短說明（選填）</label>
+          <textarea id="formDescInput" class="textarea" placeholder="說明填寫時機、繳交對象或列印注意事項..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>卡片代表色</label>
+          <div class="swatch-list" id="colorSwatches"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="deleteFormBtn" style="display: none;">刪除</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn" id="cancelFormModalBtn">取消</button>
+            <button type="submit" class="btn btn-primary" id="saveFormBtn">儲存並同步</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 線上預覽 PDF Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal modal-preview">
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <h2 id="previewModalTitle">PDF 預覽</h2>
+        <div class="preview-header-actions">
+          <a class="btn" id="previewOpenNewBtn" href="#" target="_blank" rel="noopener noreferrer">
+            新分頁／列印
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </a>
+          <a class="btn btn-primary" id="previewDownloadBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            下載 PDF
+          </a>
+          <button type="button" class="btn btn-ghost btn-icon" id="closePreviewModalBtn" aria-label="關閉預覽">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="preview-frame-wrap">
+        <iframe id="previewIframe" class="preview-iframe" title="PDF 線上預覽"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 雲端設定 Modal -->
+  <div class="modal-backdrop" id="cloudModal" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="cloudModalTitle">Google 雲端硬碟與試算表設定</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeCloudModalBtn" aria-label="關閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="info-box">
+        • Google 試算表清單：
+        <a href="https://docs.google.com/spreadsheets/d/14-AhtcmycTur9z-hlPx0beZA46SB0nEFl4q9uzpDyhQ/edit" target="_blank" rel="noopener noreferrer">開啟「各項表單清單」↗</a>
+        <br />
+        • PDF 存放資料夾：
+        <a href="https://drive.google.com/drive/folders/1klulj-C8av-B_COhS-OZhdgLyimEa3xz" target="_blank" rel="noopener noreferrer">開啟「各項PDF表單」雲端資料夾 ↗</a>
+        <br />
+        如果您一次把多個 PDF 檔案丟進上面的雲端資料夾，點下方「掃描資料夾匯入新 PDF」即可自動全部收錄！
+      </div>
+
+      <form id="cloudForm">
+        <div class="form-group">
+          <label for="gasUrlInput">Apps Script 網頁應用程式網址（/exec）</label>
+          <input type="url" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+
+        <div class="sync-btn-row">
+          <button type="button" class="btn btn-primary" id="syncFolderBtn">掃描雲端資料夾匯入新 PDF</button>
+          <button type="button" class="btn" id="pullNowBtn">從試算表重新拉取</button>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" class="btn" id="cancelCloudModalBtn">關閉</button>
+            <button type="submit" class="btn btn-primary">儲存網址並連線</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 管理員密碼驗證 Modal -->
+  <div class="modal-backdrop" id="passcodeModal" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
+    <div class="modal modal-sm" id="passcodeModalBox">
+      <div class="modal-header">
+        <h2 id="passcodeModalTitle">管理員密碼驗證</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closePasscodeModalBtn" aria-label="關閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="passcodeForm">
+        <p style="margin: 0 0 14px; font-size: 13px; color: var(--text-muted);">
+          為避免 PDF 表單清單被誤增或異動，請輸入管理密碼後再繼續操作。
+        </p>
+        <div class="form-group" style="margin-bottom: 6px;">
+          <label for="passcodeInput">管理密碼</label>
+          <input
+            type="password"
+            id="passcodeInput"
+            class="input passcode-input"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="••••"
+            required
+          />
+          <div class="form-error" id="passcodeError"></div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" class="btn" id="cancelPasscodeBtn">取消</button>
+            <button type="submit" class="btn btn-primary">確認解鎖</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 雲端同步與預設設定區
+     * =========================================================================
+     */
+    const DEFAULT_GAS_URL = "";
+    const ADMIN_PASSCODE = "9003";
+    const STORAGE_KEY = "yiguosanxiang_pdf_forms_v1";
+    const MAX_UPLOAD_MB = 15;
+
+    const COLOR_MAP = {
+      rose:   { name: "磚紅", accent: "#be123c", soft: "#ffe4e6" },
+      teal:   { name: "青綠", accent: "#0f766e", soft: "#e6f5f3" },
+      amber:  { name: "暖琥珀", accent: "#b45309", soft: "#fef3c7" },
+      indigo: { name: "靛藍", accent: "#4338ca", soft: "#e0e7ff" },
+      green:  { name: "森綠", accent: "#15803d", soft: "#dcfce7" },
+      slate:  { name: "深灰", accent: "#334155", soft: "#f1f5f9" }
+    };
+
+    // State
+    let state = loadLocalState();
+    let activeCategory = "全部";
+    let searchQuery = "";
+    let selectedColor = "rose";
+    let editingFormId = null;
+    let sourceMode = "upload"; // upload | url
+    let selectedPdfFile = null;
+    let isAdminUnlocked = false;
+    let pendingAdminAction = null;
+    let syncState = state.gasUrl ? "syncing" : "local";
+    let lastPullTime = 0;
+    let toastTimer = null;
+
+    // Elements
+    const formsGrid = document.getElementById("formsGrid");
+    const filterChips = document.getElementById("filterChips");
+    const resultSummary = document.getElementById("resultSummary");
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    const todayDateText = document.getElementById("todayDateText");
+    const syncDot = document.getElementById("syncDot");
+    const syncStatusText = document.getElementById("syncStatusText");
+    const lockAdminBtn = document.getElementById("lockAdminBtn");
+    const openCloudSettingsTopBtn = document.getElementById("openCloudSettingsTopBtn");
+    const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const manualRefreshBtn = document.getElementById("manualRefreshBtn");
+
+    const formModal = document.getElementById("formModal");
+    const formModalTitle = document.getElementById("formModalTitle");
+    const pdfForm = document.getElementById("pdfForm");
+    const sourceModeTabs = document.getElementById("sourceModeTabs");
+    const uploadGroup = document.getElementById("uploadGroup");
+    const urlGroup = document.getElementById("urlGroup");
+    const pdfFileInput = document.getElementById("pdfFileInput");
+    const pdfDropzone = document.getElementById("pdfDropzone");
+    const dropzoneTitle = document.getElementById("dropzoneTitle");
+    const dropzoneHint = document.getElementById("dropzoneHint");
+    const uploadRequireCloudHint = document.getElementById("uploadRequireCloudHint");
+    const formIdInput = document.getElementById("formIdInput");
+    const formUrlInput = document.getElementById("formUrlInput");
+    const formNameInput = document.getElementById("formNameInput");
+    const formCategoryInput = document.getElementById("formCategoryInput");
+    const formTagInput = document.getElementById("formTagInput");
+    const formDescInput = document.getElementById("formDescInput");
+    const deleteFormBtn = document.getElementById("deleteFormBtn");
+    const saveFormBtn = document.getElementById("saveFormBtn");
+    const colorSwatches = document.getElementById("colorSwatches");
+
+    const previewModal = document.getElementById("previewModal");
+    const previewModalTitle = document.getElementById("previewModalTitle");
+    const previewIframe = document.getElementById("previewIframe");
+    const previewOpenNewBtn = document.getElementById("previewOpenNewBtn");
+    const previewDownloadBtn = document.getElementById("previewDownloadBtn");
+
+    const cloudModal = document.getElementById("cloudModal");
+    const cloudForm = document.getElementById("cloudForm");
+    const gasUrlInput = document.getElementById("gasUrlInput");
+    const syncFolderBtn = document.getElementById("syncFolderBtn");
+
+    const passcodeModal = document.getElementById("passcodeModal");
+    const passcodeModalBox = document.getElementById("passcodeModalBox");
+    const passcodeForm = document.getElementById("passcodeForm");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const passcodeError = document.getElementById("passcodeError");
+
+    const toastEl = document.getElementById("toast");
+
+    // Persistence
+    function loadLocalState() {
+      const urlGas = (new URLSearchParams(window.location.search).get("gas") || "").trim();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            forms: Array.isArray(parsed.forms) ? parsed.forms : [],
+            gasUrl: urlGas || parsed.gasUrl || DEFAULT_GAS_URL
+          };
+        }
+      } catch (_) {}
+      return {
+        forms: [],
+        gasUrl: urlGas || DEFAULT_GAS_URL
+      };
+    }
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url) {
+      try {
+        const parsed = new URL(String(url || "").trim());
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function extractDriveId(url, savedId = "") {
+      if (savedId) return savedId;
+      const s = String(url || "").trim();
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) return m2[1];
+      return "";
+    }
+
+    function getPreviewUrl(form) {
+      const fid = extractDriveId(form.url, form.driveFileId);
+      if (fid) return `https://drive.google.com/file/d/${fid}/preview`;
+      return sanitizeUrl(form.url) || "";
+    }
+
+    function getDownloadUrl(form) {
+      const fid = extractDriveId(form.url, form.driveFileId);
+      if (fid) return `https://drive.google.com/uc?export=download&id=${fid}`;
+      return sanitizeUrl(form.url) || "#";
+    }
+
+    function getViewUrl(form) {
+      const fid = extractDriveId(form.url, form.driveFileId);
+      if (fid) return `https://drive.google.com/file/d/${fid}/view`;
+      return sanitizeUrl(form.url) || "#";
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0;
+      if (n <= 0) return "";
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function updateTodayDate() {
+      const now = new Date();
+      const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+      todayDateText.textContent = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}（週${weekdays[now.getDay()]}）`;
+    }
+
+    function updateSyncBadge() {
+      syncDot.className = "sync-dot";
+      if (!state.gasUrl) {
+        syncStatusText.textContent = "等待設定 Google 雲端連線";
+        manualRefreshBtn.style.display = "none";
+        return;
+      }
+      manualRefreshBtn.style.display = "inline-flex";
+      if (syncState === "syncing") {
+        syncDot.classList.add("syncing");
+        syncStatusText.textContent = "Google 雲端同步中...";
+      } else if (syncState === "error") {
+        syncDot.classList.add("error");
+        syncStatusText.textContent = "雲端連線異常（顯示本機暫存）";
+      } else {
+        syncDot.classList.add("online");
+        syncStatusText.textContent = "已連線 Google 雲端即時同步";
+      }
+    }
+
+    // Cloud Sync
+    async function pullFromCloud(showMessage = false) {
+      if (!state.gasUrl) {
+        updateSyncBadge();
+        return false;
+      }
+      syncState = "syncing";
+      updateSyncBadge();
+      try {
+        const sep = state.gasUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${state.gasUrl}${sep}action=load&_t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || data.ok === false) throw new Error(data?.error || "讀取失敗");
+        if (Array.isArray(data.forms)) {
+          state.forms = data.forms;
+          saveLocalState();
+        }
+        lastPullTime = Date.now();
+        syncState = "online";
+        updateSyncBadge();
+        renderForms();
+        if (showMessage) showToast(`已同步最新 PDF 表單（共 ${state.forms.length} 份）`);
+        return true;
+      } catch (err) {
+        console.error("Pull error:", err);
+        syncState = "error";
+        updateSyncBadge();
+        if (showMessage) showToast("同步失敗，請檢查 Apps Script 網址與權限");
+        return false;
+      }
+    }
+
+    async function pushFormsToCloud(showMessage = true) {
+      saveLocalState();
+      if (!state.gasUrl) {
+        updateSyncBadge();
+        if (showMessage) showToast("已儲存於本機（尚未設定雲端網址）");
+        return false;
+      }
+      syncState = "syncing";
+      updateSyncBadge();
+      try {
+        const res = await fetch(state.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "save",
+            passcode: ADMIN_PASSCODE,
+            forms: state.forms
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || data.ok === false) throw new Error(data?.error || "寫入失敗");
+        if (Array.isArray(data.forms)) {
+          state.forms = data.forms;
+          saveLocalState();
+        }
+        lastPullTime = Date.now();
+        syncState = "online";
+        updateSyncBadge();
+        renderForms();
+        if (showMessage) showToast("已即時同步至 Google 試算表");
+        return true;
+      } catch (err) {
+        console.error("Push error:", err);
+        syncState = "error";
+        updateSyncBadge();
+        if (showMessage) showToast("雲端寫入失敗，請檢查 Apps Script 部署權限");
+        return false;
+      }
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const idx = result.indexOf(",");
+          resolve(idx >= 0 ? result.slice(idx + 1) : result);
+        };
+        reader.onerror = () => reject(reader.error || new Error("讀取檔案失敗"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadPdfToCloud(file, meta) {
+      if (!state.gasUrl) {
+        showToast("尚未綁定 Apps Script 網址，無法直接上傳 PDF");
+        return false;
+      }
+      syncState = "syncing";
+      updateSyncBadge();
+      try {
+        const base64Data = await readFileAsBase64(file);
+        const res = await fetch(state.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "upload",
+            passcode: ADMIN_PASSCODE,
+            id: meta.id,
+            name: meta.name,
+            category: meta.category,
+            tag: meta.tag,
+            description: meta.description,
+            color: meta.color,
+            fileName: file.name,
+            base64Data
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || data.ok === false) throw new Error(data?.error || "上傳失敗");
+        if (Array.isArray(data.forms)) {
+          state.forms = data.forms;
+          saveLocalState();
+        }
+        lastPullTime = Date.now();
+        syncState = "online";
+        updateSyncBadge();
+        renderForms();
+        showToast(`已上傳「${meta.name}」並即時同步至全門市`);
+        return true;
+      } catch (err) {
+        console.error("Upload error:", err);
+        syncState = "error";
+        updateSyncBadge();
+        showToast("PDF 上傳失敗，請確認檔案大小與 Apps Script 雲端硬碟授權");
+        return false;
+      }
+    }
+
+    async function syncDriveFolder() {
+      const raw = gasUrlInput.value.trim();
+      if (!raw || !sanitizeUrl(raw)) {
+        showToast("請先輸入有效的 Apps Script 網址");
+        return;
+      }
+      state.gasUrl = raw;
+      saveLocalState();
+      syncFolderBtn.disabled = true;
+      syncFolderBtn.textContent = "掃描匯入中...";
+      syncState = "syncing";
+      updateSyncBadge();
+      try {
+        const res = await fetch(state.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "syncFolder",
+            passcode: ADMIN_PASSCODE
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || data.ok === false) throw new Error(data?.error || "掃描失敗");
+        if (Array.isArray(data.forms)) {
+          state.forms = data.forms;
+          saveLocalState();
+        }
+        lastPullTime = Date.now();
+        syncState = "online";
+        updateSyncBadge();
+        renderForms();
+        showToast(data.addedCount > 0
+          ? `已從雲端資料夾匯入 ${data.addedCount} 份新 PDF！`
+          : "資料夾中沒有尚未收錄的新 PDF");
+      } catch (err) {
+        console.error("Folder sync error:", err);
+        syncState = "error";
+        updateSyncBadge();
+        showToast("掃描資料夾失敗，請確認 Apps Script 已授權 Google 雲端硬碟");
+      } finally {
+        syncFolderBtn.disabled = false;
+        syncFolderBtn.textContent = "掃描雲端資料夾匯入新 PDF";
+      }
+    }
+
+    // Render Filter Chips
+    function renderFilterChips(allForms) {
+      const categoryCounts = new Map();
+      allForms.forEach(f => {
+        const cat = (f.category || "常用表單").trim() || "常用表單";
+        categoryCounts.set(cat, (categoryCounts.get(cat) || 0) + 1);
+      });
+
+      if (activeCategory !== "全部" && !categoryCounts.has(activeCategory)) {
+        activeCategory = "全部";
+      }
+
+      const categories = ["全部", ...Array.from(categoryCounts.keys())];
+      filterChips.innerHTML = categories.map(cat => {
+        const count = cat === "全部" ? allForms.length : categoryCounts.get(cat);
+        const isActive = cat === activeCategory;
+        return `
+          <button type="button" class="chip ${isActive ? "active" : ""}" data-category="${escapeHtml(cat)}" role="tab" aria-selected="${isActive}">
+            ${escapeHtml(cat)}
+            <span class="chip-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Render Forms Grid
+    function renderForms() {
+      const allForms = state.forms || [];
+      renderFilterChips(allForms);
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allForms.filter(form => {
+        const cat = (form.category || "常用表單").trim() || "常用表單";
+        const matchCat = activeCategory === "全部" || cat === activeCategory;
+        const matchQuery = !q || [form.name, form.category, form.tag, form.description]
+          .some(field => String(field || "").toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      if (q) {
+        resultSummary.textContent = `搜尋「${searchQuery.trim()}」找到 ${filtered.length} 份表單`;
+      } else if (activeCategory === "全部") {
+        resultSummary.textContent = `全部 PDF 表單（${filtered.length}）`;
+      } else {
+        resultSummary.textContent = `${activeCategory}（${filtered.length}）`;
+      }
+
+      if (allForms.length === 0 && !q) {
+        formsGrid.innerHTML = `
+          <div class="empty-state">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand); margin-bottom: 8px;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+            <div><strong>目前尚未新增任何 PDF 表單</strong></div>
+            <p>管理員可點擊下方按鈕直接上傳 PDF 檔案或貼上雲端連結，儲存後全門市將即時同步顯示。</p>
+            <button type="button" class="btn btn-primary" id="emptyAddBtn">新增第一份 PDF 表單</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        formsGrid.innerHTML = `
+          <div class="empty-state">
+            <strong>找不到符合條件的 PDF 表單</strong>
+            <p>請嘗試其他關鍵字，或切換分類瀏覽。</p>
+            <button type="button" class="btn" id="resetFilterBtn">顯示全部表單</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("resetFilterBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInput.value = "";
+            searchClearBtn.classList.remove("visible");
+            activeCategory = "全部";
+            renderForms();
+          });
+        }
+        return;
+      }
+
+      const canReorder = isAdminUnlocked && !q && activeCategory === "全部";
+
+      const cardsHtml = filtered.map((form, index) => {
+        const palette = COLOR_MAP[form.color] || COLOR_MAP.rose;
+        const catLabel = (form.category || "常用表單").trim() || "常用表單";
+        const downloadUrl = getDownloadUrl(form);
+        const shareUrl = getViewUrl(form);
+
+        return `
+          <article class="form-card" style="--card-accent: ${palette.accent}; --card-accent-soft: ${palette.soft};">
+            <div class="form-card-top">
+              <div class="pdf-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>PDF</span>
+              </div>
+              <div class="form-badges">
+                <span class="badge badge-accent">${escapeHtml(catLabel)}</span>
+                ${form.tag ? `<span class="badge">${escapeHtml(form.tag)}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="form-body">
+              <h3 class="form-title">${escapeHtml(form.name)}</h3>
+              <p class="form-desc">${escapeHtml(form.description || "點選下方按鈕線上預覽、列印或下載此 PDF 表單。")}</p>
+              ${(form.fileSize || form.updatedAt) ? `
+                <div class="form-meta">
+                  ${form.fileSize ? `<span>檔案大小：${escapeHtml(form.fileSize)}</span>` : ""}
+                  ${form.updatedAt ? `<span>更新：${escapeHtml(form.updatedAt)}</span>` : ""}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="form-footer">
+              <button type="button" class="form-preview-btn" data-preview-id="${escapeHtml(form.id)}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                預覽／列印
+              </button>
+              <div class="form-secondary-actions">
+                <a class="btn btn-icon" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer" title="直接下載 PDF" aria-label="下載 ${escapeHtml(form.name)}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                </a>
+                <button type="button" class="btn btn-icon copy-url-btn" data-url="${escapeHtml(shareUrl)}" data-name="${escapeHtml(form.name)}" title="複製連結（方便貼到 LINE 群組）" aria-label="複製 ${escapeHtml(form.name)} 連結">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+                ${canReorder ? `
+                  <button type="button" class="btn btn-icon move-form-btn" data-id="${escapeHtml(form.id)}" data-dir="-1" ${index === 0 ? "disabled" : ""} title="往前移" aria-label="往前移">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-icon move-form-btn" data-id="${escapeHtml(form.id)}" data-dir="1" ${index === filtered.length - 1 ? "disabled" : ""} title="往後移" aria-label="往後移">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                ` : ""}
+                ${isAdminUnlocked ? `
+                  <button type="button" class="btn btn-icon edit-form-btn" data-id="${escapeHtml(form.id)}" title="編輯此表單" aria-label="編輯 ${escapeHtml(form.name)}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const addCardHtml = !q ? `
+        <button type="button" class="add-card" id="inlineAddCardBtn">
+          <div class="add-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </div>
+          <strong>新增 PDF 表單</strong>
+          <span>上傳新 PDF 檔案或加入雲端硬碟連結（需管理密碼）</span>
+        </button>
+      ` : "";
+
+      formsGrid.innerHTML = cardsHtml + addCardHtml;
+    }
+
+    function renderColorSwatches() {
+      colorSwatches.innerHTML = Object.entries(COLOR_MAP).map(([key, val]) => `
+        <button
+          type="button"
+          class="swatch ${key === selectedColor ? "selected" : ""}"
+          data-color="${key}"
+          style="background: ${val.accent};"
+          title="${val.name}"
+          aria-label="顏色：${val.name}"
+        ></button>
+      `).join("");
+    }
+
+    function setSourceMode(mode) {
+      sourceMode = mode;
+      sourceModeTabs.querySelectorAll(".mode-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      uploadGroup.classList.toggle("hidden", mode !== "upload");
+      urlGroup.classList.toggle("hidden", mode !== "url");
+      uploadRequireCloudHint.style.display = mode === "upload" && !state.gasUrl ? "block" : "none";
+    }
+
+    function resetSelectedFile() {
+      selectedPdfFile = null;
+      pdfFileInput.value = "";
+      pdfDropzone.classList.remove("has-file");
+      dropzoneTitle.textContent = "點擊選擇或拖曳 PDF 檔案至此";
+      dropzoneHint.textContent = `支援 .pdf 格式（建議單檔 ${MAX_UPLOAD_MB} MB 以內）`;
+    }
+
+    function handleChosenFile(file) {
+      if (!file) return;
+      if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
+        showToast("請選擇 PDF 格式（.pdf）的檔案");
+        return;
+      }
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+        showToast(`檔案超過 ${MAX_UPLOAD_MB} MB，建議先放到 Google 雲端硬碟再用網址加入`);
+        return;
+      }
+      selectedPdfFile = file;
+      pdfDropzone.classList.add("has-file");
+      dropzoneTitle.textContent = `已選擇：${file.name}`;
+      dropzoneHint.textContent = `檔案大小 ${formatBytes(file.size)}（點擊可重新選擇）`;
+      if (!formNameInput.value.trim()) {
+        formNameInput.value = file.name.replace(/\.pdf$/i, "").trim();
+      }
+    }
+
+    // Admin Passcode Lock
+    function updateAdminUI() {
+      lockAdminBtn.style.display = isAdminUnlocked ? "inline-flex" : "none";
+      openCloudSettingsTopBtn.style.display = isAdminUnlocked ? "inline-flex" : "none";
+      openAddModalBtn.innerHTML = isAdminUnlocked
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg> 新增 PDF 表單`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 新增 PDF 表單`;
+    }
+
+    function openPasscodeModal(action) {
+      pendingAdminAction = action;
+      passcodeInput.value = "";
+      passcodeError.textContent = "";
+      passcodeModal.classList.add("open");
+      setTimeout(() => passcodeInput.focus(), 50);
+    }
+
+    function closePasscodeModal() {
+      passcodeModal.classList.remove("open");
+      pendingAdminAction = null;
+    }
+
+    function requireAdmin(action) {
+      if (isAdminUnlocked) {
+        action();
+      } else {
+        openPasscodeModal(action);
+      }
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      updateAdminUI();
+      renderForms();
+      showToast("已重新上鎖管理權限");
+    }
+
+    // Modals
+    function openAddModal(form = null) {
+      editingFormId = form ? form.id : null;
+      formModalTitle.textContent = form ? "編輯 PDF 表單" : "新增 PDF 表單";
+      formIdInput.value = form ? form.id : "";
+      formNameInput.value = form ? form.name : "";
+      formUrlInput.value = form ? form.url : "";
+      formCategoryInput.value = form ? (form.category || "") : "";
+      formTagInput.value = form ? (form.tag || "") : "";
+      formDescInput.value = form ? (form.description || "") : "";
+      selectedColor = form?.color && COLOR_MAP[form.color] ? form.color : "rose";
+      deleteFormBtn.style.display = form ? "inline-flex" : "none";
+      saveFormBtn.disabled = false;
+      saveFormBtn.textContent = state.gasUrl ? "儲存並同步雲端" : "儲存表單";
+
+      resetSelectedFile();
+      setSourceMode(form ? "url" : (state.gasUrl ? "upload" : "url"));
+      renderColorSwatches();
+      formModal.classList.add("open");
+    }
+
+    function closeAddModal() {
+      formModal.classList.remove("open");
+    }
+
+    function openPreviewModal(form) {
+      previewModalTitle.textContent = form.name;
+      previewOpenNewBtn.href = getViewUrl(form);
+      previewDownloadBtn.href = getDownloadUrl(form);
+      previewIframe.src = getPreviewUrl(form);
+      previewModal.classList.add("open");
+    }
+
+    function closePreviewModal() {
+      previewModal.classList.remove("open");
+      previewIframe.src = "about:blank";
+    }
+
+    function openCloudModal() {
+      gasUrlInput.value = state.gasUrl || "";
+      cloudModal.classList.add("open");
+      setTimeout(() => gasUrlInput.focus(), 50);
+    }
+
+    function closeCloudModal() {
+      cloudModal.classList.remove("open");
+    }
+
+    async function copyToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (_) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      }
+    }
+
+    // Events
+    filterChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderForms();
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
+      renderForms();
+    });
+
+    searchClearBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      searchInput.focus();
+      renderForms();
+    });
+
+    manualRefreshBtn.addEventListener("click", () => pullFromCloud(true));
+
+    formsGrid.addEventListener("click", (e) => {
+      const previewBtn = e.target.closest("[data-preview-id]");
+      if (previewBtn) {
+        const found = state.forms.find(f => f.id === previewBtn.dataset.previewId);
+        if (found) openPreviewModal(found);
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-url-btn");
+      if (copyBtn) {
+        copyToClipboard(copyBtn.dataset.url, `已複製「${copyBtn.dataset.name}」連結`);
+        return;
+      }
+
+      const moveBtn = e.target.closest(".move-form-btn");
+      if (moveBtn) {
+        const id = moveBtn.dataset.id;
+        const dir = Number(moveBtn.dataset.dir);
+        requireAdmin(async () => {
+          const idx = state.forms.findIndex(f => f.id === id);
+          const targetIdx = idx + dir;
+          if (idx < 0 || targetIdx < 0 || targetIdx >= state.forms.length) return;
+          [state.forms[idx], state.forms[targetIdx]] = [state.forms[targetIdx], state.forms[idx]];
+          renderForms();
+          await pushFormsToCloud(true);
+        });
+        return;
+      }
+
+      const editBtn = e.target.closest(".edit-form-btn");
+      if (editBtn) {
+        const found = state.forms.find(f => f.id === editBtn.dataset.id);
+        if (found) requireAdmin(() => openAddModal(found));
+        return;
+      }
+
+      if (e.target.closest("#inlineAddCardBtn") || e.target.closest("#emptyAddBtn")) {
+        requireAdmin(() => openAddModal());
+      }
+    });
+
+    sourceModeTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-tab");
+      if (!btn) return;
+      setSourceMode(btn.dataset.mode);
+    });
+
+    pdfDropzone.addEventListener("click", () => pdfFileInput.click());
+    pdfDropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pdfFileInput.click();
+      }
+    });
+    pdfFileInput.addEventListener("change", () => {
+      if (pdfFileInput.files && pdfFileInput.files[0]) {
+        handleChosenFile(pdfFileInput.files[0]);
+      }
+    });
+    pdfDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      pdfDropzone.classList.add("dragover");
+    });
+    pdfDropzone.addEventListener("dragleave", () => {
+      pdfDropzone.classList.remove("dragover");
+    });
+    pdfDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      pdfDropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleChosenFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    colorSwatches.addEventListener("click", (e) => {
+      const btn = e.target.closest(".swatch");
+      if (!btn) return;
+      selectedColor = btn.dataset.color;
+      renderColorSwatches();
+    });
+
+    pdfForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = formNameInput.value.trim();
+      if (!name) {
+        showToast("請輸入表單名稱");
+        return;
+      }
+
+      const meta = {
+        id: editingFormId || `form_${Date.now()}`,
+        name,
+        category: formCategoryInput.value.trim() || "常用表單",
+        tag: formTagInput.value.trim(),
+        description: formDescInput.value.trim(),
+        color: selectedColor
+      };
+
+      if (sourceMode === "upload") {
+        if (!selectedPdfFile) {
+          showToast("請先選擇要上傳的 PDF 檔案");
+          return;
+        }
+        if (!state.gasUrl) {
+          showToast("請先完成雲端 Apps Script 連線設定，或切換成貼上網址");
+          return;
+        }
+        saveFormBtn.disabled = true;
+        saveFormBtn.textContent = "PDF 上傳中...";
+        const ok = await uploadPdfToCloud(selectedPdfFile, meta);
+        saveFormBtn.disabled = false;
+        saveFormBtn.textContent = "儲存並同步雲端";
+        if (ok) closeAddModal();
+        return;
+      }
+
+      const safeUrl = sanitizeUrl(formUrlInput.value);
+      if (!safeUrl) {
+        showToast("請輸入有效的 http:// 或 https:// 網址");
+        return;
+      }
+
+      const existing = editingFormId ? state.forms.find(f => f.id === editingFormId) : null;
+      const payload = {
+        ...meta,
+        url: safeUrl,
+        fileSize: existing?.fileSize || "",
+        driveFileId: extractDriveId(safeUrl, existing?.url === safeUrl ? existing?.driveFileId : "")
+      };
+
+      if (editingFormId) {
+        const idx = state.forms.findIndex(f => f.id === editingFormId);
+        if (idx >= 0) state.forms[idx] = payload;
+      } else {
+        state.forms.push(payload);
+      }
+
+      saveFormBtn.disabled = true;
+      closeAddModal();
+      renderForms();
+      await pushFormsToCloud(true);
+      saveFormBtn.disabled = false;
+    });
+
+    deleteFormBtn.addEventListener("click", async () => {
+      if (!editingFormId) return;
+      const target = state.forms.find(f => f.id === editingFormId);
+      if (!target) return;
+      if (!confirm(`確定要從清單移除「${target.name}」嗎？`)) return;
+
+      state.forms = state.forms.filter(f => f.id !== editingFormId);
+      closeAddModal();
+      renderForms();
+      await pushFormsToCloud(true);
+    });
+
+    openAddModalBtn.addEventListener("click", () => requireAdmin(() => openAddModal()));
+    lockAdminBtn.addEventListener("click", lockAdmin);
+    openCloudSettingsTopBtn.addEventListener("click", () => requireAdmin(openCloudModal));
+    document.getElementById("openCloudSettingsBtn").addEventListener("click", () => requireAdmin(openCloudModal));
+
+    document.getElementById("closeFormModalBtn").addEventListener("click", closeAddModal);
+    document.getElementById("cancelFormModalBtn").addEventListener("click", closeAddModal);
+    formModal.addEventListener("click", (e) => { if (e.target === formModal) closeAddModal(); });
+
+    document.getElementById("closePreviewModalBtn").addEventListener("click", closePreviewModal);
+    previewModal.addEventListener("click", (e) => { if (e.target === previewModal) closePreviewModal(); });
+
+    document.getElementById("closeCloudModalBtn").addEventListener("click", closeCloudModal);
+    document.getElementById("cancelCloudModalBtn").addEventListener("click", closeCloudModal);
+    cloudModal.addEventListener("click", (e) => { if (e.target === cloudModal) closeCloudModal(); });
+
+    cloudForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = gasUrlInput.value.trim();
+      if (raw && !sanitizeUrl(raw)) {
+        showToast("請輸入有效的 https:// 網址");
+        return;
+      }
+      state.gasUrl = raw;
+      saveLocalState();
+      closeCloudModal();
+      if (state.gasUrl) {
+        await pullFromCloud(true);
+      } else {
+        syncState = "local";
+        updateSyncBadge();
+        showToast("已切換回本機模式");
+      }
+    });
+
+    syncFolderBtn.addEventListener("click", syncDriveFolder);
+    document.getElementById("pullNowBtn").addEventListener("click", async () => {
+      const raw = gasUrlInput.value.trim();
+      if (!raw || !sanitizeUrl(raw)) {
+        showToast("請先輸入有效的 Apps Script 網址");
+        return;
+      }
+      state.gasUrl = raw;
+      saveLocalState();
+      await pullFromCloud(true);
+    });
+
+    passcodeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passcodeInput.value.trim() === ADMIN_PASSCODE) {
+        const nextAction = pendingAdminAction;
+        isAdminUnlocked = true;
+        updateAdminUI();
+        renderForms();
+        closePasscodeModal();
+        showToast("已解鎖管理權限");
+        if (typeof nextAction === "function") nextAction();
+      } else {
+        passcodeError.textContent = "密碼錯誤，請重新輸入";
+        passcodeInput.value = "";
+        passcodeInput.focus();
+        passcodeModalBox.classList.remove("shake");
+        void passcodeModalBox.offsetWidth;
+        passcodeModalBox.classList.add("shake");
+      }
+    });
+
+    document.getElementById("closePasscodeModalBtn").addEventListener("click", closePasscodeModal);
+    document.getElementById("cancelPasscodeBtn").addEventListener("click", closePasscodeModal);
+    passcodeModal.addEventListener("click", (e) => { if (e.target === passcodeModal) closePasscodeModal(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePreviewModal();
+        closePasscodeModal();
+        closeAddModal();
+        closeCloudModal();
+      } else if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && state.gasUrl && Date.now() - lastPullTime > 15000) {
+        pullFromCloud(false);
+      }
+    });
+
+    // Init
+    updateTodayDate();
+    updateAdminUI();
+    updateSyncBadge();
+    renderForms();
+    if (state.gasUrl) {
+      pullFromCloud(false);
+    }
+  </script>
+</body>
+</html>
