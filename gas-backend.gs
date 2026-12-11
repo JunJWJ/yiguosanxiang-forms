@@ -113,6 +113,38 @@ function readFormsFromSheet_(ss) {
   return forms;
 }
 
+function isPdfBytes_(bytes) {
+  return Array.isArray(bytes) && bytes.length >= 5 &&
+    bytes[0] === 37 && // %
+    bytes[1] === 80 && // P
+    bytes[2] === 68 && // D
+    bytes[3] === 70 && // F
+    bytes[4] === 45;   // -
+}
+
+function assertPdfEntry_(name, url, driveFileId) {
+  if (/^https?:\/\/docs\.google\.com\//i.test(url)) {
+    throw new Error(`「${name}」不是 PDF 檔案，僅允許 PDF 檔或 Google 雲端硬碟 PDF 連結`);
+  }
+  if (driveFileId) {
+    try {
+      const file = DriveApp.getFileById(driveFileId);
+      const mime = String(file.getMimeType() || "");
+      if (mime !== MimeType.PDF && mime !== "application/pdf") {
+        throw new Error(`「${name}」在雲端硬碟中不是 PDF 檔（目前格式：${mime}），僅允許加入 PDF 檔`);
+      }
+      return;
+    } catch (err) {
+      if (String(err.message || err).includes("不是 PDF 檔")) throw err;
+      // 若為外部未授權直接讀取 metadata 的分享連結，保留檢核但不中斷
+      return;
+    }
+  }
+  if (!/\.pdf(\?|#|$)/i.test(url)) {
+    throw new Error(`「${name}」網址不是 PDF 檔（須以 .pdf 結尾或為 Google 雲端硬碟 PDF 連結）`);
+  }
+}
+
 function writeFormsToSheet_(ss, forms) {
   const sheet = getOrCreateFormsSheet_(ss);
   const nowText = formatNow_();
@@ -125,6 +157,7 @@ function writeFormsToSheet_(ss, forms) {
     if (!name || !url) return;
 
     const driveFileId = String(f.driveFileId || "").trim() || extractDriveId_(url);
+    assertPdfEntry_(name, url, driveFileId);
     const clean = {
       id: String(f.id || "").trim() || `form_${Date.now()}_${idx + 1}`,
       name,
@@ -167,11 +200,17 @@ function writeFormsToSheet_(ss, forms) {
 }
 
 function uploadPdfToDrive_(fileName, base64Data) {
-  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-  const cleanName = String(fileName || "表單.pdf").trim().replace(/[\\/:*?"<>|]/g, "_");
-  const finalName = /\.pdf$/i.test(cleanName) ? cleanName : `${cleanName}.pdf`;
+  const rawName = String(fileName || "").trim();
+  if (!/\.pdf$/i.test(rawName)) {
+    throw new Error("僅允許上傳副檔名為 .pdf 的檔案");
+  }
   const bytes = Utilities.base64Decode(base64Data);
-  const blob = Utilities.newBlob(bytes, "application/pdf", finalName);
+  if (!isPdfBytes_(bytes)) {
+    throw new Error("檔案內容不是有效的 PDF 格式（拒絕非 PDF 檔）");
+  }
+  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+  const cleanName = rawName.replace(/[\\/:*?"<>|]/g, "_");
+  const blob = Utilities.newBlob(bytes, "application/pdf", cleanName);
   const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
 
