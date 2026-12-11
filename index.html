@@ -817,6 +817,11 @@
       background: #f0fdf4;
     }
 
+    .dropzone.has-error {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
     .dropzone strong {
       font-size: 14px;
       color: var(--text);
@@ -1157,13 +1162,14 @@
 
         <!-- 上傳 PDF 模式 -->
         <div class="form-group" id="uploadGroup">
-          <label>選擇 PDF 檔案（自動存入門市 Google 雲端資料夾）</label>
+          <label>選擇 PDF 檔案（僅限 .pdf 檔，自動存入門市 Google 雲端資料夾）</label>
           <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" class="hidden" />
           <div class="dropzone" id="pdfDropzone" tabindex="0" role="button" aria-label="選擇或拖曳 PDF 檔案">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
             <strong id="dropzoneTitle">點擊選擇或拖曳 PDF 檔案至此</strong>
-            <span id="dropzoneHint">支援 .pdf 格式（建議單檔 15 MB 以內）</span>
+            <span id="dropzoneHint">僅限真正的 .pdf 檔案（系統會自動檢查格式，單檔 15 MB 以內）</span>
           </div>
+          <div class="form-error" id="uploadFileError"></div>
           <div class="form-hint" id="uploadRequireCloudHint" style="display: none; color: var(--danger);">
             提醒：尚未完成 Apps Script 雲端連線設定，暫時無法直接上傳檔案；請先完成雲端部署或改用「貼上網址」。
           </div>
@@ -1171,9 +1177,10 @@
 
         <!-- 網址模式 -->
         <div class="form-group hidden" id="urlGroup">
-          <label for="formUrlInput">PDF 或 Google 雲端硬碟連結 *</label>
-          <input type="url" id="formUrlInput" class="input" placeholder="https://drive.google.com/file/d/.../view 或 .pdf 網址" />
-          <div class="form-hint">貼上 Google 雲端硬碟分享連結後，系統會自動產生線上預覽與一鍵下載功能。</div>
+          <label for="formUrlInput">PDF 檔案連結或 Google 雲端硬碟 PDF 連結 *</label>
+          <input type="url" id="formUrlInput" class="input" placeholder="https://drive.google.com/file/d/.../view 或 https://.../表單.pdf" />
+          <div class="form-error" id="urlFileError"></div>
+          <div class="form-hint">僅接受 .pdf 檔案網址或 Google 雲端硬碟 PDF 分享連結（不接受 Word、Excel 或一般網頁）。</div>
         </div>
 
         <div class="form-group">
@@ -1383,6 +1390,8 @@
     const pdfDropzone = document.getElementById("pdfDropzone");
     const dropzoneTitle = document.getElementById("dropzoneTitle");
     const dropzoneHint = document.getElementById("dropzoneHint");
+    const uploadFileError = document.getElementById("uploadFileError");
+    const urlFileError = document.getElementById("urlFileError");
     const uploadRequireCloudHint = document.getElementById("uploadRequireCloudHint");
     const formIdInput = document.getElementById("formIdInput");
     const formUrlInput = document.getElementById("formUrlInput");
@@ -1594,7 +1603,11 @@
         console.error("Push error:", err);
         syncState = "error";
         updateSyncBadge();
-        if (showMessage) showToast("雲端寫入失敗，請檢查 Apps Script 部署權限");
+        const msg = err && err.message && !/^HTTP |Failed to fetch/i.test(err.message)
+          ? err.message
+          : "雲端寫入失敗，請檢查 Apps Script 部署權限";
+        if (urlFileError && sourceMode === "url") urlFileError.textContent = msg;
+        if (showMessage) showToast(msg);
         return false;
       }
     }
@@ -1654,7 +1667,11 @@
         console.error("Upload error:", err);
         syncState = "error";
         updateSyncBadge();
-        showToast("PDF 上傳失敗，請確認檔案大小與 Apps Script 雲端硬碟授權");
+        const msg = err && err.message && !/^HTTP |Failed to fetch/i.test(err.message)
+          ? err.message
+          : "PDF 上傳失敗，請確認檔案大小與 Apps Script 雲端硬碟授權";
+        uploadFileError.textContent = msg;
+        showToast(msg);
         return false;
       }
     }
@@ -1881,30 +1898,100 @@
       });
       uploadGroup.classList.toggle("hidden", mode !== "upload");
       urlGroup.classList.toggle("hidden", mode !== "url");
+      uploadFileError.textContent = "";
+      urlFileError.textContent = "";
+      pdfDropzone.classList.remove("has-error");
       uploadRequireCloudHint.style.display = mode === "upload" && !state.gasUrl ? "block" : "none";
     }
 
     function resetSelectedFile() {
       selectedPdfFile = null;
       pdfFileInput.value = "";
-      pdfDropzone.classList.remove("has-file");
+      pdfDropzone.classList.remove("has-file", "has-error");
+      uploadFileError.textContent = "";
       dropzoneTitle.textContent = "點擊選擇或拖曳 PDF 檔案至此";
-      dropzoneHint.textContent = `支援 .pdf 格式（建議單檔 ${MAX_UPLOAD_MB} MB 以內）`;
+      dropzoneHint.textContent = `僅限真正的 .pdf 檔案（系統會自動檢查格式，單檔 ${MAX_UPLOAD_MB} MB 以內）`;
     }
 
-    function handleChosenFile(file) {
+    function showUploadReject(msg) {
+      selectedPdfFile = null;
+      pdfFileInput.value = "";
+      pdfDropzone.classList.remove("has-file");
+      pdfDropzone.classList.add("has-error");
+      dropzoneTitle.textContent = "檔案格式不符合，請重新選擇 PDF";
+      dropzoneHint.textContent = "僅接受標準 .pdf 檔案，其他格式無法上傳";
+      uploadFileError.textContent = msg;
+      pdfDropzone.classList.remove("shake");
+      void pdfDropzone.offsetWidth;
+      pdfDropzone.classList.add("shake");
+      showToast(msg);
+    }
+
+    async function hasValidPdfMagicBytes(file) {
+      try {
+        const buf = await file.slice(0, 5).arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        return bytes.length === 5 &&
+          bytes[0] === 0x25 && // %
+          bytes[1] === 0x50 && // P
+          bytes[2] === 0x44 && // D
+          bytes[3] === 0x46 && // F
+          bytes[4] === 0x2D;   // -
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function validatePdfUrl(rawUrl) {
+      const safe = sanitizeUrl(rawUrl);
+      if (!safe) return { ok: false, error: "請輸入有效的 http:// 或 https:// 網址" };
+      const parsed = new URL(safe);
+      const host = parsed.hostname.toLowerCase();
+      if (host === "docs.google.com") {
+        return { ok: false, error: "僅限 PDF 檔案，不接受 Google 文件／試算表／簡報連結（請先匯出成 PDF 再上傳）" };
+      }
+      const driveId = extractDriveId(safe);
+      if (driveId && (host === "drive.google.com" || host === "drive.usercontent.google.com")) {
+        return { ok: true, url: safe, driveId };
+      }
+      const pathname = decodeURIComponent(parsed.pathname || "").toLowerCase();
+      if (/\.pdf$/i.test(pathname)) {
+        return { ok: true, url: safe, driveId: "" };
+      }
+      return { ok: false, error: "僅限 PDF 連結（網址須以 .pdf 結尾，或為 Google 雲端硬碟 PDF 分享連結）" };
+    }
+
+    async function handleChosenFile(file) {
       if (!file) return;
-      if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
-        showToast("請選擇 PDF 格式（.pdf）的檔案");
+      uploadFileError.textContent = "";
+      pdfDropzone.classList.remove("has-error");
+
+      if (!/\.pdf$/i.test(file.name)) {
+        showUploadReject("僅能上傳 PDF 檔（副檔名必須為 .pdf）");
+        return;
+      }
+      if (file.type && file.type !== "application/pdf") {
+        showUploadReject(`不支援此檔案類型（${file.type}），僅限上傳 PDF 檔`);
+        return;
+      }
+      if (file.size <= 0) {
+        showUploadReject("此 PDF 檔案為空檔，請確認後重新選擇");
         return;
       }
       if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
-        showToast(`檔案超過 ${MAX_UPLOAD_MB} MB，建議先放到 Google 雲端硬碟再用網址加入`);
+        showUploadReject(`檔案超過 ${MAX_UPLOAD_MB} MB，請壓縮後上傳或改放雲端硬碟資料夾匯入`);
         return;
       }
+
+      const isRealPdf = await hasValidPdfMagicBytes(file);
+      if (!isRealPdf) {
+        showUploadReject("檔案內容不是有效的 PDF 格式（請勿直接更改副檔名），僅限真正 PDF 檔");
+        return;
+      }
+
       selectedPdfFile = file;
       pdfDropzone.classList.add("has-file");
-      dropzoneTitle.textContent = `已選擇：${file.name}`;
+      dropzoneTitle.textContent = `已驗證 PDF：${file.name}`;
       dropzoneHint.textContent = `檔案大小 ${formatBytes(file.size)}（點擊可重新選擇）`;
       if (!formNameInput.value.trim()) {
         formNameInput.value = file.name.replace(/\.pdf$/i, "").trim();
@@ -2106,9 +2193,17 @@
     pdfDropzone.addEventListener("drop", (e) => {
       e.preventDefault();
       pdfDropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 1) {
+        showUploadReject("一次僅能上傳 1 份 PDF 檔案，請單獨選擇");
+        return;
+      }
       if (e.dataTransfer.files && e.dataTransfer.files[0]) {
         handleChosenFile(e.dataTransfer.files[0]);
       }
+    });
+
+    formUrlInput.addEventListener("input", () => {
+      urlFileError.textContent = "";
     });
 
     colorSwatches.addEventListener("click", (e) => {
@@ -2153,11 +2248,14 @@
         return;
       }
 
-      const safeUrl = sanitizeUrl(formUrlInput.value);
-      if (!safeUrl) {
-        showToast("請輸入有效的 http:// 或 https:// 網址");
+      const urlCheck = validatePdfUrl(formUrlInput.value);
+      if (!urlCheck.ok) {
+        urlFileError.textContent = urlCheck.error;
+        showToast(urlCheck.error);
+        formUrlInput.focus();
         return;
       }
+      const safeUrl = urlCheck.url;
 
       const existing = editingFormId ? state.forms.find(f => f.id === editingFormId) : null;
       const payload = {
@@ -2167,6 +2265,7 @@
         driveFileId: extractDriveId(safeUrl, existing?.url === safeUrl ? existing?.driveFileId : "")
       };
 
+      const prevForms = structuredClone(state.forms);
       if (editingFormId) {
         const idx = state.forms.findIndex(f => f.id === editingFormId);
         if (idx >= 0) state.forms[idx] = payload;
@@ -2175,10 +2274,16 @@
       }
 
       saveFormBtn.disabled = true;
+      const ok = await pushFormsToCloud(true);
+      saveFormBtn.disabled = false;
+      if (state.gasUrl && !ok) {
+        state.forms = prevForms;
+        saveLocalState();
+        renderForms();
+        return;
+      }
       closeAddModal();
       renderForms();
-      await pushFormsToCloud(true);
-      saveFormBtn.disabled = false;
     });
 
     deleteFormBtn.addEventListener("click", async () => {
